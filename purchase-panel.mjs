@@ -48,7 +48,7 @@ export function mountPurchasePanel(root,{currentRound,getDraw,storage,analysisNu
   let entry=blankEntry(), records=[], revision=0, storageOk=false, busy=false;
   const saveButton=find('.pp-save');saveButton.disabled=true;
   const button=(label,action)=>{const el=doc.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',action);return el;};
-  function renderEntry(){slots.replaceChildren(...entry.values.map((v,i)=>{const b=button(v||'–',()=>{entry={...entry,active:i};renderEntry();});b.setAttribute('aria-label',(i+1)+'번째 번호 '+(v||'미입력'));b.setAttribute('aria-pressed',String(entry.active===i));return b;}));}
+  function renderEntry(){find('.pp-preview').textContent='';slots.replaceChildren(...entry.values.map((v,i)=>{const b=button(v||'–',()=>{entry={...entry,active:i};renderEntry();});b.setAttribute('aria-label',(i+1)+'번째 번호 '+(v||'미입력'));b.setAttribute('aria-pressed',String(entry.active===i));return b;}));}
   function press(k){try{entry=applyKey(entry,k);message.textContent='';renderEntry();}catch(e){message.textContent=e.message;}}
   for(const k of ['1','2','3','4','5','6','7','8','9','지우기','0','다음'])keys.append(button(k,()=>press(k)));
   keys.tabIndex=0;keys.addEventListener('keydown',event=>{if(/^\d$/.test(event.key)||['Backspace','Enter'].includes(event.key)){event.preventDefault();press(event.key);}});
@@ -69,6 +69,7 @@ export function mountPurchasePanel(root,{currentRound,getDraw,storage,analysisNu
       const remove=button('기록 삭제',async()=>{if(busy||!window.confirm('이 구매 기록을 삭제할까요?'))return;busy=true;try{const next=records.filter(x=>x.id!==r.id);await storage.save(next);records=next;await refresh();}catch(e){message.textContent='기록을 삭제하지 못했어요.';}finally{busy=false;}});card.append(heading,balls,details,remove);list.append(card);
     }
   }
+  round.addEventListener('input',()=>{find('.pp-preview').textContent='';});
   const validRound=()=>{const n=Number(round.value);if(!Number.isInteger(n)||n<1||n>Number(currentRound))throw Error('1~'+currentRound+' 사이 구매 회차를 입력하세요.');return n;};
   find('.pp-check').addEventListener('click',async()=>{try{const r=validRound(),numbers=validateTicket(entry.values),draw=await getDraw(r),result=scoreTicket(numbers,draw?.verified===true?draw:null);find('.pp-preview').textContent=result.status==='pending'?'제 '+r+'회 결과 대기':('제 '+r+'회 · '+(result.rank?result.rank+'등':'낙첨')+' · '+result.matchCount+'개 일치'+(result.bonusMatched?' · 보너스 일치':''));message.textContent='';}catch(e){message.textContent=e.message;}});
   saveButton.addEventListener('click',async()=>{if(!storageOk||busy)return;busy=true;saveButton.disabled=true;try{const record=makePurchase(validRound(),entry.values);const next=[...records,record];await storage.save(next);records=next;entry=blankEntry();renderEntry();message.textContent='구매 기록을 저장했어요.';await refresh();}catch(e){message.textContent=e.message||'저장하지 못했어요.';}finally{busy=false;saveButton.disabled=!storageOk;}});

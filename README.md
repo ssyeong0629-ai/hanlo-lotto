@@ -10,3 +10,8 @@
 - 검증: `node --test *.test.mjs`.
 - GitHub Pages 정적 배포: Settings → Pages → Deploy from a branch → main / (root), 또는 Actions 방식으로 구성.
 - 기존 서비스는 계속 유지합니다. 공정한 독립 추첨에서 모든 6개 조합은 1등 확률이 동일합니다.
+
+## 운영 및 확인
+- GitHub Pages: https://ssyeong0629-ai.github.io/hanlo-lotto/
+- 2026-12-28 실제 배포 브라우저 QA: 최초·최신 회차 조회, 6개 포함 조건의 정확한 조합 수, 12개 방식 모의검증, 한·두 자리 키패드 수동 이동·중복 검증, 1256회 6개 일치 판정, 저장·새로고침 후 보존·테스트 기록 삭제, 갱신 자료 안내, 390px 모바일 홈 및 키패드/글씨 크기 확인.
+- 검수 완료 범위는 독립 재구축판 기능에 한정됩니다.
