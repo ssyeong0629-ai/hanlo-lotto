@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {blankEntry,applyKey,makePurchase,summarizePurchases,browserPurchaseStorage} from './purchase-panel.mjs';
+let entry=blankEntry();
+entry=applyKey(entry,'2');entry=applyKey(entry,'3');assert.equal(entry.active,0);assert.equal(entry.values[0],'23');
+entry=applyKey(entry,'다음');assert.equal(entry.active,1);
+entry=applyKey(entry,'7');assert.equal(entry.active,1);entry=applyKey(entry,'다음');assert.equal(entry.active,2);
+assert.throws(()=>applyKey(entry,'다음'));entry=applyKey(entry,'4');assert.throws(()=>applyKey(entry,'6'));
+entry=applyKey(entry,'지우기');entry=applyKey(entry,'7');assert.throws(()=>applyKey(entry,'다음'));
+const a=makePurchase(1256,[1,2,3,4,5,7],1,'a'),b=makePurchase(1257,[1,2,3,4,5,6],2,'b'),c=makePurchase(1256,[8,9,10,11,12,13],3,'c');
+const draw={verified:true,numbers:[1,2,3,4,5,6],bonus:7,prizes:{2:50000}};
+let result=summarizePurchases([a,b,c],new Map([[1256,draw]]));
+assert.equal(result.winners,1);assert.equal(result.pending,1);assert.equal(result.cost,3000);assert.equal(result.knownPrize,50000);assert.equal(result.prizeComplete,false);assert.equal(result.rows[0].rank,2);assert.equal(result.rows[0].matchCount,5);assert.equal(result.rows[2].matchCount,0);
+assert.equal(summarizePurchases([a],new Map([[1256,{...draw,verified:false}]] )).pending,1);
+assert.throws(()=>makePurchase(0,[1,2,3,4,5,6]));
+const data=new Map();const storage=browserPurchaseStorage({getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)});assert.deepEqual(storage.load(),[]);storage.save([a,b]);assert.deepEqual(storage.load(),[a,b]);
+console.log('구매 입력 수동 이동·검증·집계·보관 단위 검증 통과');

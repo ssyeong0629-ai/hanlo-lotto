@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {parseDraws,frequency,features,countConditions,backtest} from './stats.mjs';
+const draws=parseDraws(fs.readFileSync(new URL('./data/draws.csv',import.meta.url),'utf8'));
+test('data integrity and latest draw',()=>{assert.equal(draws.length,1256);assert.deepEqual(draws.at(-1),{round:1256,numbers:[9,10,15,21,23,40],bonus:28});assert.equal(frequency(draws).f.reduce((a,b)=>a+b),1256*6)});
+test('exact combinations',()=>{assert.equal(countConditions([],[]),8145060);assert.equal(countConditions([1,2,3,4,5,6],[]),1);assert.equal(countConditions([1,2,3,4,5,6],[],3),1);assert.equal(countConditions([1,2,3,4,5,6],[],4),0);assert.throws(()=>countConditions([1],[1]))});
+test('features and rolling backtest',()=>{const f=features([13,16,18,23,34,38],draws.at(-1).numbers);assert.equal(f.sum,142);assert.equal(f.ac,9);assert.equal(f.carry,1);const b=backtest(draws,1246);assert.equal(b.n,10);assert.equal(b.means.length,12);assert.ok(b.means.every(v=>v>=0&&v<=6));});
