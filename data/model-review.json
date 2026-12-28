@@ -1,1 +1,144 @@
-null
+{
+  "schema": 1,
+  "through": 1256,
+  "reviewedAt": "2026-12-28T00:29:54.502Z",
+  "active": "engine-11",
+  "nextGate": {
+    "candidate": "engine-6",
+    "selectedThrough": 1256,
+    "from": 1257,
+    "through": 1308
+  },
+  "decisions": [
+    {
+      "from": 1153,
+      "through": 1256,
+      "n": 104,
+      "incumbent": "engine-11",
+      "candidate": "engine-6",
+      "incumbentMean": 0.808,
+      "candidateMean": 0.731,
+      "delta": -0.077,
+      "wins": 17,
+      "losses": 24,
+      "ties": 63,
+      "pairedP": 0.8944882011955997,
+      "randomP": 0.8321112238050721,
+      "adopted": false,
+      "reason": "not-passed",
+      "kind": "historical-holdout",
+      "trainingThrough": 1152
+    }
+  ],
+  "report": {
+    "from": 51,
+    "through": 1256,
+    "n": 1206,
+    "randomMean": 0.813,
+    "randomExpected": 0.8,
+    "scores": [
+      {
+        "id": "engine-0",
+        "label": "전체 빈도",
+        "mean": 0.78,
+        "recentMean": 0.865
+      },
+      {
+        "id": "engine-1",
+        "label": "최근 10회 빈도",
+        "mean": 0.819,
+        "recentMean": 0.769
+      },
+      {
+        "id": "engine-2",
+        "label": "최근 30회 빈도",
+        "mean": 0.813,
+        "recentMean": 0.885
+      },
+      {
+        "id": "engine-3",
+        "label": "최근 100회 빈도",
+        "mean": 0.794,
+        "recentMean": 0.808
+      },
+      {
+        "id": "engine-4",
+        "label": "장기 미출현",
+        "mean": 0.784,
+        "recentMean": 0.904
+      },
+      {
+        "id": "engine-5",
+        "label": "짧은 미출현",
+        "mean": 0.823,
+        "recentMean": 0.923
+      },
+      {
+        "id": "engine-6",
+        "label": "최근 대비 장기 빈도",
+        "mean": 0.839,
+        "recentMean": 0.846
+      },
+      {
+        "id": "engine-7",
+        "label": "최근 동반 출현",
+        "mean": 0.813,
+        "recentMean": 0.923
+      },
+      {
+        "id": "engine-8",
+        "label": "보너스 빈도",
+        "mean": 0.808,
+        "recentMean": 0.75
+      },
+      {
+        "id": "engine-9",
+        "label": "장기 저빈도",
+        "mean": 0.8,
+        "recentMean": 0.904
+      },
+      {
+        "id": "engine-10",
+        "label": "완만한 최근 가중치",
+        "mean": 0.816,
+        "recentMean": 0.846
+      },
+      {
+        "id": "engine-11",
+        "label": "종합 점수",
+        "mean": 0.803,
+        "recentMean": 0.865
+      },
+      {
+        "id": "rank-all",
+        "label": "전체 순위 혼합",
+        "mean": 0.823,
+        "recentMean": 0.923
+      },
+      {
+        "id": "rank-frequency",
+        "label": "빈도 중심 혼합",
+        "mean": 0.808,
+        "recentMean": 0.865
+      },
+      {
+        "id": "rank-recent",
+        "label": "최근 흐름 혼합",
+        "mean": 0.814,
+        "recentMean": 0.846
+      },
+      {
+        "id": "rank-diverse",
+        "label": "장단기 균형 혼합",
+        "mean": 0.825,
+        "recentMean": 0.981
+      }
+    ],
+    "progress": {
+      "n": 0,
+      "required": 52,
+      "incumbentMean": null,
+      "candidateMean": null
+    }
+  }
+}
