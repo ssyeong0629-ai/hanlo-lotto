@@ -34,7 +34,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           node --test *.test.mjs
-          git add data/draws.csv data/analysis-archive.json data/official-refresh.json
+          git add data/draws.csv data/analysis-archive.json data/official-refresh.json data/model-review.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -44,8 +44,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site/data
-          cp index.html *.css app.mjs stats.mjs ticket.mjs purchase-panel.mjs _site/
-          cp data/draws.csv data/analysis-archive.json data/official-refresh.json _site/data/
+          cp index.html *.css app.mjs stats.mjs ticket.mjs purchase-panel.mjs model-review.mjs _site/
+          cp data/draws.csv data/analysis-archive.json data/official-refresh.json data/model-review.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
